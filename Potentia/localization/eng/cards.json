@@ -21,6 +21,8 @@
   "POTENTIA-CHOKING_CLOUD.title": "Choking Cloud",
   "POTENTIA-CONCEALED_CONTRAPTIONS.description": "A random Attack or Skill without [gold]Exhaust[/gold] in ALL players' [gold]Draw Piles[/gold] gains [gold]Auto[/gold]{IfUpgraded:show: and [gold]Retain[/gold]|}.",
   "POTENTIA-CONCEALED_CONTRAPTIONS.title": "Concealed Contraptions",
+  "POTENTIA-CONDUIT.description": "When you play an Attack, it gains [gold]Auto[/gold].",
+  "POTENTIA-CONDUIT.title": "Conduit",
   "POTENTIA-CONSERVATION_OF_ENERGY.description": "Whenever you spend energy on a cost X card, gain {ConservationOfEnergyPower:plural:|{:diff()} times }that much [gold]Block[/gold].",
   "POTENTIA-CONSERVATION_OF_ENERGY.title": "Conservation of Energy",
   "POTENTIA-CONSERVE.description": "Deal {Damage:diff()} damage.\nThe next Attack you play on the enemy has {Recharge:diff()} additional [gold]Recharge[/gold].",
