@@ -15,7 +15,7 @@ public class ElementalCharge() : PotentiaCard(1, CardType.Skill, CardRarity.Unco
 {
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Recharge", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Recharge", 3)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

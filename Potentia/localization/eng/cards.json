@@ -104,7 +104,7 @@
   "POTENTIA-REFRAIN.description": "Gain {Block:diff()} [gold]Block[/gold] X times.\nAdd [gold]Retain[/gold] to X cards in your [gold]Hand[/gold].",
   "POTENTIA-REFRAIN.selectionScreenPrompt": "Select {Amount:plural:a card|[blue]{}[/blue] cards} to add [gold]Retain[/gold] to.",
   "POTENTIA-REFRAIN.title": "Refrain",
-  "POTENTIA-RENEW.description": "Gain X{IfUpgraded:show:|-1} {energyPrefix:energyIcons(1)} at the start of each turn.",
+  "POTENTIA-RENEW.description": "Lose X [gold]Strength[/gold].\nGain X {energyPrefix:energyIcons(1)} at the start of each turn.",
   "POTENTIA-RENEW.title": "Renew",
   "POTENTIA-RUNOFF.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Transform[/gold] 1 card{IfUpgraded:show:| at random}.",
   "POTENTIA-RUNOFF.title": "Runoff",

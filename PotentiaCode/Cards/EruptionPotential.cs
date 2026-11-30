@@ -12,7 +12,7 @@ public class EruptionPotential : PotentiaCard
 {
     public EruptionPotential() : base(0, CardType.Skill, CardRarity.Ancient, TargetType.AnyEnemy)
     {
-        RechargeTracker.RechargeAmount[this] = 2;
+        RechargeTracker.RechargeAmount[this] = 1;
     }
 
     protected override bool HasEnergyCostX => true;
