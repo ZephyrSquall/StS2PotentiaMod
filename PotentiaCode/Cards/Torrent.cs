@@ -24,9 +24,10 @@ public class Torrent() : PotentiaCard(2, CardType.Attack, CardRarity.Uncommon, T
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        List<CardModel> cards = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Draw.GetPile(Owner), Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.TransformSelectionPrompt, DynamicVars.Cards.IntValue))).ToList();
-        foreach (CardModel card in cards) await CardCmd.TransformTo<EnergyVolley>(card);
+        CardSelectorPrefs prefs = new(CardSelectorPrefs.TransformSelectionPrompt, DynamicVars.Cards.IntValue);
+        foreach (CardModel card in await CardSelectCmd.FromCombatPile(choiceContext, PileType.Draw.GetPile(Owner),
+                     Owner,
+                     prefs)) await CardCmd.TransformTo<EnergyVolley>(card);
     }
 
     protected override void OnUpgrade()

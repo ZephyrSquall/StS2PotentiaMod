@@ -18,7 +18,8 @@ public class Diode() : PotentiaCard(0, CardType.Power, CardRarity.Rare, TargetTy
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         int xValue = ResolveEnergyXValue();
-        if (IsUpgraded) xValue *= 2;
         await PowerCmd.Apply<DiodePower>(choiceContext, Owner.Creature, xValue, Owner.Creature, this);
     }
+
+    protected override void OnUpgrade() => AddKeyword(CardKeyword.Innate);
 }
