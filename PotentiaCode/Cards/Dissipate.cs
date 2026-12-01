@@ -26,6 +26,11 @@ public class Dissipate() : PotentiaCard(0, CardType.Status, CardRarity.Status, T
             Owner.Creature, this);
     }
 
+    public decimal GetBaseVulnerable()
+    {
+        return DynamicVars.Vulnerable.BaseValue;
+    }
+    
     public void SetBaseVulnerable(decimal vulnerable)
     {
         DynamicVars.Vulnerable.BaseValue = vulnerable;
