@@ -64,12 +64,13 @@ public class AutumnsTouch : PotentiaRelic
 
                         break;
                     default:
-                        // Note that only checking CardModel.CanBeGeneratedInCombat in this branch is not a mistake, as
-                        // the CardFactory.GetDefaultTransformationOptions method that the other branches use already
-                        // checks CanBeGeneratedInCombat internally if the isInCombat argument is true.
+                        // Note that only checking CardModel.CanBeGeneratedInCombat and CardModel.IsAllowedInRun in this
+                        // branch is not a mistake, as the CardFactory.GetDefaultTransformationOptions method that the
+                        // other branches use already checks these internally if the isInCombat argument is true.
                         IEnumerable<CardModel> otherTransformOptions = ModelDb.CardPool<PotentiaCardPool>()
                             .GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
-                            .Where(c => c.Rarity == CardRarity.Common && c.CanBeGeneratedInCombat);
+                            .Where(c => c.Rarity == CardRarity.Common && c.CanBeGeneratedInCombat &&
+                                        c.IsAllowedInRun(player.RunState));
                         CardTransformation otherCardTransformation =
                             new CardTransformation(card, otherTransformOptions);
                         await CardCmd.Transform(otherCardTransformation.Yield(),
