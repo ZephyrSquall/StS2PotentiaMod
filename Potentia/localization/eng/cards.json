@@ -99,6 +99,8 @@
   "POTENTIA-NODE_PROD.title": "Node Prod",
   "POTENTIA-OFFLOAD_POTENTIAL.description": "Enemy loses {Damage:diff()} HP X times.\nIf you spent exactly {Energy:energyIcons()} on this, gain {Block:diff()} [gold]Block[/gold].",
   "POTENTIA-OFFLOAD_POTENTIAL.title": "Offload Potential",
+  "POTENTIA-POLAR_FLUX.description": "At the end of your turn, if you [gold]Retained[/gold] any cards, draw {PolarFluxPower:diff()} {PolarFluxPower:plural:card|cards} at the start of your next turn.",
+  "POTENTIA-POLAR_FLUX.title": "Polar Flux",
   "POTENTIA-POLLUTE.description": "Apply {MercuryPower:diff()} of a random debuff{IfUpgraded:show: twice|} between [gold]Mercury[/gold], [gold]Shock[/gold], or [gold]Strangle[/gold].",
   "POTENTIA-POLLUTE.title": "Pollute",
   "POTENTIA-PUFF.description": "Give another player {Power:diff()} [gold]Strength[/gold] and [gold]Dexterity[/gold] X times.",
