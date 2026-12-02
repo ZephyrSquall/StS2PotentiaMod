@@ -33,6 +33,8 @@
   "POTENTIA-CORROSIVE_SLASH.title": "Corrosive Slash",
   "POTENTIA-CRACKLE_CRACKLE.description": "Apply {ShockPower:diff()} [gold]Shock[/gold] for each unique debuff already on the enemy.{IsTargeting:\n(Apply [gold]Shock[/gold] {CalculatedShockApplications:diff()} {CalculatedShockApplications:plural:time|times})|}",
   "POTENTIA-CRACKLE_CRACKLE.title": "Crackle Crackle",
+  "POTENTIA-CRITICAL_MELTDOWN.description": "Deal {Damage:diff()} damage to ALL enemies.\nCosts {Energy:diff()} less {energyPrefix:energyIcons(1)} for each time you have [gold]Recharged[/gold] 1 or more {energyPrefix:energyIcons(1)} this combat.",
+  "POTENTIA-CRITICAL_MELTDOWN.title": "Critical Meltdown",
   "POTENTIA-CRYSTALIZE.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Transform[/gold] 1 [gold]Dissipate[/gold] into a copy of this card. Increase the copy's [gold]Block[/gold] by{IfUpgraded:show: double|} the [gold]Dissipate's[/gold] [gold]Vulnerable[/gold].",
   "POTENTIA-CRYSTALIZE.title": "Crystalize",
   "POTENTIA-DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
