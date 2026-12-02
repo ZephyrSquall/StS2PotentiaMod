@@ -120,6 +120,8 @@
   "POTENTIA-REFRAIN.title": "Refrain",
   "POTENTIA-RENEW.description": "Lose X [gold]Strength[/gold].\nGain X {energyPrefix:energyIcons(1)} at the start of each turn.",
   "POTENTIA-RENEW.title": "Renew",
+  "POTENTIA-RUNIC_BATTERY.description": "At the end of your turn, you no longer discard cost X cards.",
+  "POTENTIA-RUNIC_BATTERY.title": "Runic Battery",
   "POTENTIA-RUNOFF.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Transform[/gold] 1 card{IfUpgraded:show:| at random}.",
   "POTENTIA-RUNOFF.title": "Runoff",
   "POTENTIA-SHOCKING_GRASP.description": "Deal {Damage:diff()} damage.\nApply {ShockPower:diff()} [gold]Shock[/gold].\nThis turn, your [gold]Shock[/gold] on the enemy is triggered by ALL allies spending energy.",
