@@ -128,6 +128,8 @@
   "POTENTIA-REFRAIN.title": "Refrain",
   "POTENTIA-RENEW.description": "Lose X [gold]Strength[/gold].\nGain X {energyPrefix:energyIcons(1)} at the start of each turn.",
   "POTENTIA-RENEW.title": "Renew",
+  "POTENTIA-REPLETE.description": "The first card you spend {Energy:energyIcons()} or more on each turn has {RepletePower:diff()} additional [gold]Recharge[/gold].",
+  "POTENTIA-REPLETE.title": "Replete",
   "POTENTIA-RUNIC_BATTERY.description": "At the end of your turn, you no longer discard cost X cards.",
   "POTENTIA-RUNIC_BATTERY.title": "Runic Battery",
   "POTENTIA-RUNOFF.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Transform[/gold] 1 card{IfUpgraded:show:| at random}.",
