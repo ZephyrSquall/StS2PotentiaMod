@@ -38,8 +38,8 @@ public class SpotWeakness : PotentiaCard
             await PowerCmd.Apply<SpotWeaknessPower>(choiceContext, play.Target,
                 DynamicVars.Power<SpotWeaknessPower>().BaseValue, Owner.Creature, this);
         for (int i = 0; i < xValue; i++)
-            await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, DynamicVars.Power<WeakPower>().BaseValue,
-                Owner.Creature, this);
+            await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, DynamicVars.Weak.BaseValue, Owner.Creature,
+                this);
     }
 
     protected override void OnUpgrade() => DynamicVars.Power<SpotWeaknessPower>().UpgradeValueBy(1);

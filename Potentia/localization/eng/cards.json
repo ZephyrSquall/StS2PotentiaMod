@@ -146,7 +146,7 @@
   "POTENTIA-SPLICE.title": "Splice",
   "POTENTIA-SPORADIC_OUTPUT.description": "[gold]Transform[/gold] X cards into [gold]{IfUpgraded:show:Energy Volley+|Energy Volley}[/gold], [gold]{IfUpgraded:show:Quicksilver+|Quicksilver}[/gold], or [gold]{IfUpgraded:show:Choking Cloud+|Choking Cloud}[/gold].",
   "POTENTIA-SPORADIC_OUTPUT.title": "Sporadic Output",
-  "POTENTIA-SPOT_WEAKNESS.description": "Enemy loses {SpotWeaknessPower:diff()} [gold]Strength[/gold] X times this turn.\nApply 1 [gold]Weak[/gold] X times.",
+  "POTENTIA-SPOT_WEAKNESS.description": "Enemy loses {SpotWeaknessPower:diff()} [gold]Strength[/gold] X times this turn.\nApply {WeakPower:diff()} [gold]Weak[/gold] X times.",
   "POTENTIA-SPOT_WEAKNESS.title": "Spot Weakness",
   "POTENTIA-STATIC_DISCHARGE.description": "Every {Energy:energyIcons()} you spend, apply {StaticDischargePower:diff()} [gold]Shock[/gold] to ALL enemies.",
   "POTENTIA-STATIC_DISCHARGE.title": "Static Discharge",
@@ -164,5 +164,7 @@
   "POTENTIA-WELD.description": "Deal {Damage:diff()} damage.\n[gold]Transform[/gold] {Cards:diff()} {Cards:plural:card|cards}.",
   "POTENTIA-WELD.title": "Weld",
   "POTENTIA-X_FORM.description": "Can only be played if this costs {Energy:energyIcons()} or more.\nGain the effects of X{IfUpgraded:show:-1|-2} random \"Form\" Powers from basegame characters.",
-  "POTENTIA-X_FORM.title": "X Form"
+  "POTENTIA-X_FORM.title": "X Form",
+  "POTENTIA-ZILCH.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold].\nWhenever you apply a debuff to the enemy this turn, gain {ZilchPower:diff()} [gold]Block[/gold].",
+  "POTENTIA-ZILCH.title": "Zilch"
 }

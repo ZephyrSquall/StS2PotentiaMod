@@ -72,5 +72,9 @@
   "POTENTIA-SPARK_POWER.title": "Spark",
   "POTENTIA-STATIC_DISCHARGE_POWER.description": "Every {energyPrefix:energyIcons(2)} you spend, apply [blue]2[/blue] [gold]Shock[/gold] to ALL enemies.",
   "POTENTIA-STATIC_DISCHARGE_POWER.smartDescription": "Every {Energy:energyIcons()} you spend, apply [blue]{Amount}[/blue] [gold]Shock[/gold] to ALL enemies.",
-  "POTENTIA-STATIC_DISCHARGE_POWER.title": "Static Discharge"
+  "POTENTIA-STATIC_DISCHARGE_POWER.title": "Static Discharge",
+  "POTENTIA-ZILCH_POWER.description": "Whenever you apply a debuff to the enemy this turn, gain [blue]2[/blue] [gold]Block[/gold].",
+  "POTENTIA-ZILCH_POWER.remoteDescription": "Whenever [gold]{ApplierName}[/gold] applies a debuff to the enemy this turn, they gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "POTENTIA-ZILCH_POWER.smartDescription": "Whenever you apply a debuff to the enemy this turn, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "POTENTIA-ZILCH_POWER.title": "Zilch"
 }
