@@ -37,7 +37,8 @@ public class ShockPower() : PotentiaPower
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // If the Applier is dead, the Damage command wouldn't deal any damage anyway because the source of the damage
+        // If the Applier is dead (possible if Potentia applies Shocking Grasp to an enemy so allies can trigger its
+        // Shock, and then dies), the Damage command wouldn't deal any damage anyway because the source of the damage
         // cannot deal damage anymore. But the animations would still play, so this must still be skipped in that case.
         if (GetInternalData<Data>().damageAmountsForPlayedCards.Remove(cardPlay.Card, out int damage) &&
             Applier != null && Applier.IsAlive)
@@ -46,7 +47,7 @@ public class ShockPower() : PotentiaPower
             NCombatRoom.Instance?.PlaySplashVfx(Owner, new Color("f2e35c"));
             await Cmd.Wait(0.2f);
             IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, Owner, damage,
-                ValueProp.Unpowered, Applier, null, null);
+                ValueProp.Unpowered, Applier);
 
             if (Applier.Player != null)
                 foreach (DamageResult damageResult in damageResults)
