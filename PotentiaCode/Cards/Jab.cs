@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Potentia.PotentiaCode.Cards;
 
-public class Jab() : PotentiaCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public class Jab() : PotentiaCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(2, ValueProp.Move), new HitCountVar(3)];
 

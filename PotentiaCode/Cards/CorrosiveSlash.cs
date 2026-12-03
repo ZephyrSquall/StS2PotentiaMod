@@ -13,7 +13,7 @@ public class CorrosiveSlash() : PotentiaCard(1, CardType.Attack, CardRarity.Comm
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(9, ValueProp.Move), new PowerVar<FrailPower>(2), new("DexterityLoss", 0),
+        new DamageVar(11, ValueProp.Move), new PowerVar<FrailPower>(2), new("DexterityLoss", 0),
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips
