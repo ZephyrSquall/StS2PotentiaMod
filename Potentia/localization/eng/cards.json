@@ -112,6 +112,8 @@
   "POTENTIA-OFFLOAD_POTENTIAL.title": "Offload Potential",
   "POTENTIA-OVERCHARGED.description": "Whenever you spend Energy on a cost X card, deal {OverchargedPower:diff()} times that much damage to ALL enemies.",
   "POTENTIA-OVERCHARGED.title": "Overcharged",
+  "POTENTIA-PERPETUAL_MOTION.description": "Deal {Damage:diff()} damage X times.\nIf this card has {RechargeThreshold:inverseDiff()} or less [gold]Recharge[/gold], it gains [gold]Recharge[/gold] {Recharge:diff()}.",
+  "POTENTIA-PERPETUAL_MOTION.title": "Perpetual Motion",
   "POTENTIA-POLAR_FLUX.description": "At the end of your turn, if you [gold]Retained[/gold] any cards, draw {PolarFluxPower:diff()} {PolarFluxPower:plural:card|cards} at the start of your next turn.",
   "POTENTIA-POLAR_FLUX.title": "Polar Flux",
   "POTENTIA-POLARITY.description": "[gold]Transform[/gold] all Status cards in your [gold]Hand[/gold] into [gold]{IfUpgraded:show:Quicksilver+|Quicksilver}[/gold].",
