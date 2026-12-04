@@ -77,6 +77,8 @@
   "POTENTIA-FLASH.title": "Flash",
   "POTENTIA-FRAGILIZE.description": "Deal {Damage:diff()} damage X times.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold] X times.",
   "POTENTIA-FRAGILIZE.title": "Fragilize",
+  "POTENTIA-FULGURATE.description": "Apply {ShockPower:diff()} [gold]Shock[/gold] to ALL enemies.",
+  "POTENTIA-FULGURATE.title": "Fulgurate",
   "POTENTIA-FUSILLADE.description": "Deal {Damage:diff()} damage for each other card in your [gold]Hand[/gold].{InCombat:\n(Hits {CalculatedHits:diff()} {CalculatedHits:plural:time|times})|}",
   "POTENTIA-FUSILLADE.title": "Fusillade",
   "POTENTIA-GALVANIC_TOUGHNESS.description": "[gold]Block[/gold] is not removed at the start of your next X turns.",
