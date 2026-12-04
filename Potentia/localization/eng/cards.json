@@ -75,6 +75,8 @@
   "POTENTIA-FERROMAGNETIC_FLUID.title": "Ferromagnetic Fluid",
   "POTENTIA-FLASH.description": "Gain [gold]Block[/gold] equal to total damage you have dealt with [gold]Shock[/gold] this combat.{InCombat:\n(Gain {CalculatedBlock:diff()} [gold]Block[/gold])|}",
   "POTENTIA-FLASH.title": "Flash",
+  "POTENTIA-FRAGILIZE.description": "Deal {Damage:diff()} damage X times.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold] X times.",
+  "POTENTIA-FRAGILIZE.title": "Fragilize",
   "POTENTIA-FUSILLADE.description": "Deal {Damage:diff()} damage for each other card in your [gold]Hand[/gold].{InCombat:\n(Hits {CalculatedHits:diff()} {CalculatedHits:plural:time|times})|}",
   "POTENTIA-FUSILLADE.title": "Fusillade",
   "POTENTIA-GALVANIC_TOUGHNESS.description": "[gold]Block[/gold] is not removed at the start of your next X turns.",
