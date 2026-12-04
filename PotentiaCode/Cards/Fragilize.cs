@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Potentia.PotentiaCode.Cards;
 
-public class Fragilize() : PotentiaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class Fragilize() : PotentiaCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override bool HasEnergyCostX => true;
 
