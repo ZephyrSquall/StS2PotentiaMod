@@ -62,6 +62,8 @@
   "POTENTIA-ELECTROMAGNETISM.title": "Electromagnetism",
   "POTENTIA-ELEMENTAL_CHARGE.description": "Another player chooses 1 of 3 random{IfUpgraded:show: [gold]Upgraded[/gold]|} cost X cards from any character to add into their [gold]Hand[/gold]. It has [gold]Recharge[/gold] {Recharge:diff()} until played.",
   "POTENTIA-ELEMENTAL_CHARGE.title": "Elemental Charge",
+  "POTENTIA-ENERGY_CYCLONE.description": "[gold]Exhaust[/gold] ALL your [gold]Dissipates[/gold].\nDeal {Damage:diff()} damage.",
+  "POTENTIA-ENERGY_CYCLONE.title": "Energy Cyclone",
   "POTENTIA-ENERGY_VOLLEY.description": "Deal {Damage:diff()} damage to a random enemy X times.",
   "POTENTIA-ENERGY_VOLLEY.title": "Energy Volley",
   "POTENTIA-EQUILIBRIUM.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage for each card you have [gold]Transformed[/gold] this combat.",
