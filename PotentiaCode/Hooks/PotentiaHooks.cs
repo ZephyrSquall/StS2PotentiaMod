@@ -35,7 +35,8 @@ public class PotentiaHooks
     public static int ModifyRecharge(CardModel card, Creature? target, int? energySpent,
         List<IAfterModifyingRecharge>? modifiers)
     {
-        int recharge = RechargeTracker.RechargeAmount[card] + RechargeTracker.RechargeAmountUntilPlayed[card];
+        int recharge = RechargeTracker.RechargeAmount[card] + RechargeTracker.RechargeAmountUntilPlayed[card] +
+                       RechargeTracker.RechargeAmountThisTurnOrUntilPlayed[card];
 
         // In my testing, if the player is prompted for a choice in the middle of combat (e.g. choosing a card to
         // discard with Survivor, or a card to upgrade with Armaments), and then quits to the title screen before

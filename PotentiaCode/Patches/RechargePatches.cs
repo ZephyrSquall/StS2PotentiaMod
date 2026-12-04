@@ -68,8 +68,7 @@ internal class RechargeDescriptionPatch
                 formattedRechargeValue = $"[green]{recharge}[/green]";
             else
             {
-                int comparison = recharge - (RechargeTracker.RechargeAmount[cardModel] +
-                                             RechargeTracker.RechargeAmountUntilPlayed[cardModel]);
+                int comparison = recharge - RechargeTracker.RechargeAmount[cardModel];
                 formattedRechargeValue = StsTextUtilities.HighlightChangeText(recharge.ToString(), comparison);
             }
 
@@ -128,12 +127,11 @@ public class RechargeHoverTipPatch
             LocString description = new LocString("static_hover_tips", "POTENTIA-RECHARGE_DYNAMIC.description");
             description.Add("Recharge", recharge);
             list.Add(new HoverTip(title, description));
-            
+
             // If the model already has 3 or more card Hover Tips, don't add a fourth as this will cause the Hover Tips
             // to scroll off the top of the screen. This is particularly relevant for Potentia cards that can add either
             // an Energy Volley, Quicksilver, or Choking Cloud to combat and thus preview all three cards.
-            if (list.Count(h => h is CardHoverTip) < 3)
-                list.Add(HoverTipFactory.FromCard<Dissipate>());
+            if (list.Count(h => h is CardHoverTip) < 3) list.Add(HoverTipFactory.FromCard<Dissipate>());
         }
 
         return list;
@@ -217,6 +215,17 @@ internal class ClearTemporaryRechargeAfterCardPlayed
     private static void AfterCardPlayedCleanupPrefix(CardModel ____card)
     {
         RechargeTracker.RechargeAmountUntilPlayed[____card] = 0;
+        RechargeTracker.RechargeAmountThisTurnOrUntilPlayed[____card] = 0;
+    }
+}
+
+[HarmonyPatch(typeof(CardEnergyCost), nameof(CardEnergyCost.EndOfTurnCleanup))]
+internal class ClearTemporaryRechargeAtEndOfTurn
+{
+    [HarmonyPrefix]
+    private static void EndOfTurnCleanupPrefix(CardModel ____card)
+    {
+        RechargeTracker.RechargeAmountThisTurnOrUntilPlayed[____card] = 0;
     }
 }
 
@@ -224,13 +233,15 @@ internal class ClearTemporaryRechargeAfterCardPlayed
 public class RechargeClonePatch
 {
     [HarmonyPostfix]
-    private static void MutableClonePostfix(ref AbstractModel __result, AbstractModel __instance)
+    private static void MutableClonePostfix(AbstractModel __result, AbstractModel __instance)
     {
         if (__result is CardModel resultCardModel && __instance is CardModel instanceCardModel)
         {
             RechargeTracker.RechargeAmount[resultCardModel] = RechargeTracker.RechargeAmount[instanceCardModel];
             RechargeTracker.RechargeAmountUntilPlayed[resultCardModel] =
                 RechargeTracker.RechargeAmountUntilPlayed[instanceCardModel];
+            RechargeTracker.RechargeAmountThisTurnOrUntilPlayed[resultCardModel] =
+                RechargeTracker.RechargeAmountThisTurnOrUntilPlayed[instanceCardModel];
             RechargeTracker.IsRechargeIncreasedOnUpgrade[resultCardModel] =
                 RechargeTracker.IsRechargeIncreasedOnUpgrade[instanceCardModel];
         }
@@ -241,6 +252,7 @@ public static class RechargeTracker
 {
     public static readonly SpireField<CardModel, int> RechargeAmount = new(() => 0);
     public static readonly SpireField<CardModel, int> RechargeAmountUntilPlayed = new(() => 0);
+    public static readonly SpireField<CardModel, int> RechargeAmountThisTurnOrUntilPlayed = new(() => 0);
     public static readonly SpireField<CardModel, bool> IsRechargeIncreasedOnUpgrade = new(() => false);
 
     public static readonly SpireField<CardModel, int> ModifiedRechargeAmountForThisCardPlay = new(() => 0);
