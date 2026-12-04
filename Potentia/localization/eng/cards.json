@@ -1,4 +1,6 @@
 {
+  "POTENTIA-ACCUMULATION.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold] X times.",
+  "POTENTIA-ACCUMULATION.title": "Accumulation",
   "POTENTIA-ACID_RAIN.description": "At the end of your turn, deal damage equal to{AcidRainPower:plural:| {:diff()} times} the number of cards in your [gold]Hand[/gold] to a random enemy.",
   "POTENTIA-ACID_RAIN.title": "Acid Rain",
   "POTENTIA-ALTERNATOR.description": "Next turn, gain {Energy:energyIcons()}.",
