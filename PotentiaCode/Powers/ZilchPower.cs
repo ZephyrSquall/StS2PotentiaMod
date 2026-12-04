@@ -17,25 +17,22 @@ public class ZilchPower() : PotentiaPower
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
 
-    protected override object InitInternalData() => new Data();
-
-    public override Task BeforePowerAmountChanged(PowerModel power, decimal amount, Creature target, Creature? applier,
-        CardModel? cardSource)
-    {
-        if (amount != 0 && power.GetTypeForAmount(amount) == PowerType.Debuff && target == Owner &&
-            applier == Applier && power is not ITemporaryPower)
-            GetInternalData<Data>().blockAmountsForAppliedDebuffs.Add(power, Amount);
-
-        return Task.CompletedTask;
-    }
-
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
         Decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (GetInternalData<Data>().blockAmountsForAppliedDebuffs.Remove(power, out int block) && Applier != null)
+        if (amount != 0 && power.GetTypeForAmount(amount) == PowerType.Debuff && power.Owner == Owner &&
+            applier == Applier && Applier != null && power is not ITemporaryPower)
         {
-            Flash();
-            await CreatureCmd.GainBlock(Applier, block, ValueProp.Unpowered, null);
+            // Zilch should not trigger on itself being applied. However, if the enemy already had Zilch, the amount it
+            // had already should still give Block, but not the extra amount being applied right now. We handle this by
+            // checking if the applied power is Zilch, and if so, subtract the amount getting applied right now.
+            decimal actualZilchAmount = Amount;
+            if (power is ZilchPower) actualZilchAmount -= amount;
+            if (actualZilchAmount > 0)
+            {
+                Flash();
+                await CreatureCmd.GainBlock(Applier, actualZilchAmount, ValueProp.Unpowered, null);
+            }
         }
     }
 
@@ -43,10 +40,5 @@ public class ZilchPower() : PotentiaPower
         IEnumerable<Creature> participants)
     {
         if (Owner.Side == side) await PowerCmd.Remove(this);
-    }
-
-    private class Data
-    {
-        public readonly Dictionary<PowerModel, int> blockAmountsForAppliedDebuffs = new();
     }
 }
