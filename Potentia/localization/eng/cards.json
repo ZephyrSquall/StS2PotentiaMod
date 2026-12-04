@@ -9,6 +9,8 @@
   "POTENTIA-BLACK_OUT.title": "Black Out",
   "POTENTIA-BLAST_WAVE.description": "Apply {Power:diff()} [gold]Weak[/gold] and [gold]Vulnerable[/gold] X times.\n[gold]Transform[/gold] this into [gold]Choking Cloud[/gold] and return it to your [gold]Hand[/gold].",
   "POTENTIA-BLAST_WAVE.title": "Blast Wave",
+  "POTENTIA-BLITZ.description": "Deal {Damage:diff()} damage to ALL enemies.",
+  "POTENTIA-BLITZ.title": "Blitz",
   "POTENTIA-BOLT_STRIKE.description": "Deal {Damage:diff()} damage.\nApply {ShockPower:diff()} [gold]Shock[/gold].",
   "POTENTIA-BOLT_STRIKE.title": "Bolt Strike",
   "POTENTIA-CAPTURE_CARD.description": "Add [gold]Retain[/gold] to {Cards:diff()} {Cards:plural:card|cards} in your [gold]Hand[/gold].",
