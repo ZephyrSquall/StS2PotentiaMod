@@ -1,0 +1,42 @@
+{
+  "card_id": "CARD.POTENTIA-TANDEM",
+  "portrait_path": "res://images/atlases/card_atlas.sprites/defect/loop.tres",
+  "tint": "#ffffff",
+  "hue": 0.91,
+  "saturation": 1,
+  "value": 0.9,
+  "gamma": 1,
+  "red": 1.74,
+  "red_offset": 0.78,
+  "green": 1,
+  "green_offset": 0.99,
+  "blue": 1,
+  "blue_offset": 1,
+  "contrast": 1.3,
+  "selective_1": {
+    "color": "#ff0000",
+    "width": 0.3,
+    "shift": 1,
+    "saturation": 1,
+    "brightness": 1,
+    "softness": 0.5
+  },
+  "selective_2": {
+    "color": "#ff0000",
+    "width": 0.3,
+    "shift": 1,
+    "saturation": 1,
+    "brightness": 1,
+    "softness": 0.5
+  },
+  "selective_3": {
+    "color": "#ff0000",
+    "width": 0.3,
+    "shift": 1,
+    "saturation": 1,
+    "brightness": 1,
+    "softness": 0.5
+  },
+  "flip_h": false,
+  "flip_v": false
+}
