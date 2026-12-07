@@ -8,11 +8,11 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Potentia.PotentiaCode.Cards;
 
-public class Crystalize() : PotentiaCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public class Crystalize() : PotentiaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override bool GainsBlock => true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Dissipate>()];
 

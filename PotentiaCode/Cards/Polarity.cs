@@ -9,7 +9,7 @@ namespace Potentia.PotentiaCode.Cards;
 
 public class Polarity : PotentiaCard
 {
-    public Polarity() : base(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public Polarity() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         RechargeTracker.RechargeAmount[this] = 2;
     }

@@ -10,7 +10,10 @@ namespace Potentia.PotentiaCode.Cards;
 
 public class PolarFlux() : PotentiaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PolarFluxPower>(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new CardsVar(PolarFluxPower.CardThreshold), new PowerVar<PolarFluxPower>(1)
+    ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Retain)];
 

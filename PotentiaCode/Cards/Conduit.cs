@@ -9,7 +9,10 @@ namespace Potentia.PotentiaCode.Cards;
 
 public class Conduit() : PotentiaCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(PotentiaKeywords.Auto)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromKeyword(PotentiaKeywords.Auto), HoverTipFactory.FromKeyword(CardKeyword.Retain)
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

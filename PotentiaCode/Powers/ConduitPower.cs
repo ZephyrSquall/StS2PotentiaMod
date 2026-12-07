@@ -13,7 +13,10 @@ public class ConduitPower() : PotentiaPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(PotentiaKeywords.Auto)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromKeyword(PotentiaKeywords.Auto), HoverTipFactory.FromKeyword(CardKeyword.Retain)
+    ];
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay play)
     {

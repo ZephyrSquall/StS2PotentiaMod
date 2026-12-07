@@ -11,6 +11,15 @@ public class JumpStart() : PotentiaCard(2, CardType.Skill, CardRarity.Uncommon, 
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];
 
+    protected override bool ShouldGlowRedInternal
+    {
+        get
+        {
+            if (Owner.PlayerCombatState == null) throw new InvalidOperationException("Owner.PlayerCombatState is null");
+            return Owner.PlayerCombatState.Energy >= Owner.PlayerCombatState.MaxEnergy;
+        }
+    }
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         if (Owner.PlayerCombatState == null) throw new InvalidOperationException("Owner.PlayerCombatState is null");
@@ -24,7 +33,6 @@ public class JumpStart() : PotentiaCard(2, CardType.Skill, CardRarity.Uncommon, 
                 await PlayerCmd.GainEnergy(energyDifference, Owner);
                 break;
         }
-
     }
 
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
