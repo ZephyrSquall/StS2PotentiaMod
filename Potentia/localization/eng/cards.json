@@ -31,7 +31,7 @@
   "POTENTIA-CONCEALED_CONTRAPTIONS.title": "Concealed Contraptions",
   "POTENTIA-CONDUIT.description": "When you play an Attack, it gains [gold]Auto[/gold].",
   "POTENTIA-CONDUIT.title": "Conduit",
-  "POTENTIA-CONSERVATION_OF_ENERGY.description": "Whenever you spend Energy on a cost X card, gain {ConservationOfEnergyPower:plural:|{:diff()} times }that much [gold]Block[/gold].",
+  "POTENTIA-CONSERVATION_OF_ENERGY.description": "The effects of your cost X cards are increased by {ConservationOfEnergyPower:diff()}.\nIf you spend exactly {Energy:energyIcons()} on a cost X card, increase its effects by {Multiplier:diff()} instead.",
   "POTENTIA-CONSERVATION_OF_ENERGY.title": "Conservation of Energy",
   "POTENTIA-CONSERVE.description": "Deal {Damage:diff()} damage.\nThe next Attack you play on the enemy has {Recharge:diff()} additional [gold]Recharge[/gold].",
   "POTENTIA-CONSERVE.title": "Conserve",
