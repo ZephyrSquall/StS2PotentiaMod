@@ -12,7 +12,7 @@ public class ConservationOfEnergyPower() : PotentiaPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
 
     protected override object InitInternalData() => new Data();
@@ -32,7 +32,8 @@ public class ConservationOfEnergyPower() : PotentiaPower
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (GetInternalData<Data>().blockAmountsForPlayedCards.Remove(cardPlay.Card, out int block))
+        if (cardPlay.IsLastInSeries &&
+            GetInternalData<Data>().blockAmountsForPlayedCards.Remove(cardPlay.Card, out int block))
         {
             Flash();
             await CreatureCmd.GainBlock(Owner, block, ValueProp.Unpowered, null, true);

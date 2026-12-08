@@ -27,7 +27,8 @@ public class OverchargedPower() : PotentiaPower
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (GetInternalData<Data>().damageAmountsForPlayedCards.Remove(cardPlay.Card, out int damage))
+        if (cardPlay.IsLastInSeries &&
+            GetInternalData<Data>().damageAmountsForPlayedCards.Remove(cardPlay.Card, out int damage))
         {
             Flash();
             await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, damage, ValueProp.Unpowered, Owner);

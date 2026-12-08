@@ -153,7 +153,8 @@ internal class StoreRechargePatch
 
     private static async Task AsyncWrapper(Task originalTask, ICombatState combatState, CardPlay cardPlay)
     {
-        RechargeTracker.ModifiedRechargeAmountForThisCardPlay[cardPlay.Card] = PotentiaQueries.GetRecharge(
+        if (cardPlay.IsFirstInSeries)
+            RechargeTracker.ModifiedRechargeAmountForThisCardPlay[cardPlay.Card] = PotentiaQueries.GetRecharge(
             cardPlay.Card, cardPlay.Target, cardPlay.Resources.EnergySpent,
             RechargeTracker.RechargeModifiersForThisCardPlay[cardPlay.Card]);
 
@@ -172,37 +173,45 @@ internal class RegainEnergyPatch
 
     private static async Task AsyncWrapper(Task originalTask, ICombatState combatState, CardPlay cardPlay)
     {
-        int recharge = RechargeTracker.ModifiedRechargeAmountForThisCardPlay[cardPlay.Card];
-        if (recharge > 0)
+        // We must only give the energy back after exactly one card play in a series. Otherwise, if a card with Recharge
+        // has its play count increased by an effect like Replay or Echo Form, each individual play would Recharge
+        // Energy, which goes against the idea that it's specifically spending Energy that triggers Recharge. We use
+        // IsLastInSeries instead of IsFirstInSeries because of the precedent set by BlackHolePower.
+        if (cardPlay.IsLastInSeries)
         {
-            // Intentional integer division to ensure fractional amounts are rounded down, as is always supposed to be
-            // the case in Slay the Spire 2.
-            int energy = (cardPlay.Resources.EnergySpent * recharge) / 3;
-            await PlayerCmd.GainEnergy(energy, cardPlay.Card.Owner);
-
-            if (energy >= 1)
+            int recharge = RechargeTracker.ModifiedRechargeAmountForThisCardPlay[cardPlay.Card];
+            if (recharge > 0)
             {
-                Dissipate dissipate = combatState.CreateCard<Dissipate>(cardPlay.Card.Owner);
-                dissipate.SetBaseVulnerable(energy);
-                await CardPileCmd.AddGeneratedCardToCombat(dissipate, PileType.Hand, cardPlay.Card.Owner);
+                // Intentional integer division to ensure fractional amounts are rounded down, as is always supposed to
+                // be the case in Slay the Spire 2.
+                int energy = (cardPlay.Resources.EnergySpent * recharge) / 3;
+                await PlayerCmd.GainEnergy(energy, cardPlay.Card.Owner);
+
+                if (energy >= 1)
+                {
+                    Dissipate dissipate = combatState.CreateCard<Dissipate>(cardPlay.Card.Owner);
+                    dissipate.SetBaseVulnerable(energy);
+                    await CardPileCmd.AddGeneratedCardToCombat(dissipate, PileType.Hand, cardPlay.Card.Owner);
+                }
+
+                CombatManager.Instance.History.Recharged(combatState, recharge, energy, cardPlay.Card.Owner);
+                await PotentiaHooks.AfterRecharged(cardPlay.Card, recharge, energy);
             }
 
-            CombatManager.Instance.History.Recharged(combatState, recharge, energy, cardPlay.Card.Owner);
-            await PotentiaHooks.AfterRecharged(cardPlay.Card, recharge, energy);
+            // We delay calling AfterModifyingRecharge until after the card play because most models that call this use
+            // it to remove themselves after modifying Recharge. We don't want this to happen until after the card play,
+            // so effects that care about things like the number of debuffs on the enemy don't have that number suddenly
+            // change mid-card play.
+            List<IAfterModifyingRecharge> modifiers = RechargeTracker.RechargeModifiersForThisCardPlay[cardPlay.Card] ??
+                                                      throw new UnreachableException(
+                                                          "RechargeModifiersForThisCardPlay is null");
+            foreach (IAfterModifyingRecharge modifier in modifiers)
+                await modifier.AfterModifyingRecharge(cardPlay.Card);
+
+            RechargeTracker.ModifiedRechargeAmountForThisCardPlay[cardPlay.Card] = 0;
+            (RechargeTracker.RechargeModifiersForThisCardPlay[cardPlay.Card] ??
+             throw new UnreachableException("RechargeModifiersForThisCardPlay is null")).Clear();
         }
-
-        // We delay calling AfterModifyingRecharge until after the card play because most models that call this use it
-        // to remove themselves after modifying Recharge. We don't want this to happen until after the card play, so
-        // effects that care about things like the number of debuffs on the enemy don't have that number suddenly
-        // change mid-card play.
-        List<IAfterModifyingRecharge> modifiers = RechargeTracker.RechargeModifiersForThisCardPlay[cardPlay.Card] ??
-                                                  throw new UnreachableException(
-                                                      "RechargeModifiersForThisCardPlay is null");
-        foreach (IAfterModifyingRecharge modifier in modifiers) await modifier.AfterModifyingRecharge(cardPlay.Card);
-
-        RechargeTracker.ModifiedRechargeAmountForThisCardPlay[cardPlay.Card] = 0;
-        (RechargeTracker.RechargeModifiersForThisCardPlay[cardPlay.Card] ??
-         throw new UnreachableException("RechargeModifiersForThisCardPlay is null")).Clear();
 
         await originalTask;
     }

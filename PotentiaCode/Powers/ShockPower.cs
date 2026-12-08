@@ -39,7 +39,8 @@ public class ShockPower() : PotentiaPower
         // If the Applier is dead (possible if Potentia applies Shocking Grasp to an enemy so allies can trigger its
         // Shock, and then dies), the Damage command wouldn't deal any damage anyway because the source of the damage
         // cannot deal damage anymore. But the animations would still play, so this must still be skipped in that case.
-        if (GetInternalData<Data>().damageAmountsForPlayedCards.Remove(cardPlay.Card, out int damage) &&
+        if (cardPlay.IsLastInSeries &&
+            GetInternalData<Data>().damageAmountsForPlayedCards.Remove(cardPlay.Card, out int damage) &&
             Applier != null && Applier.IsAlive)
         {
             // Energy Potion effect

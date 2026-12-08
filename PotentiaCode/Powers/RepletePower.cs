@@ -49,7 +49,7 @@ public class RepletePower() : PotentiaPower, IModifyRecharge
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (HasSpentRequiredEnergyOnCardThisTurn) StopPulsing();
+        if (cardPlay.IsLastInSeries && HasSpentRequiredEnergyOnCardThisTurn) StopPulsing();
         return Task.CompletedTask;
     }
 

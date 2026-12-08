@@ -51,7 +51,8 @@ public class StaticDischargePower() : PotentiaPower
     // Potentia's other "whenever you spend energy" effects like Conservation of Energy and Shock itself.
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (GetInternalData<Data>().shockAmountsForPlayedCards.Remove(cardPlay.Card, out int shock))
+        if (cardPlay.IsLastInSeries &&
+            GetInternalData<Data>().shockAmountsForPlayedCards.Remove(cardPlay.Card, out int shock))
             await PowerCmd.Apply<ShockPower>(choiceContext, CombatState.HittableEnemies, shock, Owner, null);
     }
 
