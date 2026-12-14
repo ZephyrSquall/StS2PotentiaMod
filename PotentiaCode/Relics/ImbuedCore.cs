@@ -38,7 +38,7 @@ public class ImbuedCore : PotentiaRelic, IModifyRecharge
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (HasSpentEnergyOnXCardThisTurn) Status = RelicStatus.Normal;
+        if (cardPlay.IsLastInSeries && HasSpentEnergyOnXCardThisTurn) Status = RelicStatus.Normal;
         return Task.CompletedTask;
     }
 

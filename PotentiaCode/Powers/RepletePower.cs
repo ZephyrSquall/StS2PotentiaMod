@@ -36,7 +36,8 @@ public class RepletePower() : PotentiaPower, IModifyRecharge
     // Recharge of the Replete card that applied it if that Replete somehow cost 3 or more Energy.
     public int ModifyRecharge(CardModel card, int energySpent, int recharge, Creature? target)
     {
-        return energySpent >= DynamicVars.Energy.IntValue && !HasSpentRequiredEnergyOnCardThisTurn
+        return card.Owner.Creature == Owner && energySpent >= DynamicVars.Energy.IntValue &&
+               !HasSpentRequiredEnergyOnCardThisTurn
             ? recharge + Amount
             : recharge;
     }
