@@ -26,5 +26,6 @@
   "POTENTIA-PISTON.title": "Piston",
   "POTENTIA-UNSTABLE_CABLE.description": "Whenever you apply a new debuff to an enemy, apply [blue]{ShockPower}[/blue] [gold]Shock[/gold].",
   "POTENTIA-UNSTABLE_CABLE.flavor": "Even the smallest components of the [gold]Spire’s[/gold] automatons can be unceasingly deadly.",
-  "POTENTIA-UNSTABLE_CABLE.title": "Unstable Cable"
+  "POTENTIA-UNSTABLE_CABLE.title": "Unstable Cable",
+  "SEA_GLASS.POTENTIA-POTENTIA.title": "Fulgurite Glass"
 }
