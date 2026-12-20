@@ -1,8 +1,6 @@
 using Godot;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -24,10 +22,12 @@ public class ShockPower() : PotentiaPower
         if (amount > 0 && (card.Owner.Creature == Applier ||
                            Owner.Powers.Any(p => p is ShockingGraspPower && p.Applier == Applier)))
         {
-            // Damage can't be dealt during this hook as damage requires a PlayerChoiceContext. So, make a record of the
-            // triggering card and the damage it should have dealt. This can then be checked later in the
-            // AfterCardPlayed hook to deal damage then.
-            int damage = amount * Amount;
+            // Each entry in damageAmountsForPlayedCards is a card that has already had energy spent on it but has not
+            // yet decremented Shock's Amount yet (e.g. because a card auto-played another card). We want the Shock
+            // amount to reflect that each time energy is spent, Shock is decreased, so subtract 1 from the Amount for
+            // each card already in damageAmountsForPlayedCards.
+            int actualShockAmount = Amount - GetInternalData<Data>().damageAmountsForPlayedCards.Count;
+            int damage = amount * actualShockAmount;
             GetInternalData<Data>().damageAmountsForPlayedCards.Add(card, damage);
         }
 
@@ -47,15 +47,10 @@ public class ShockPower() : PotentiaPower
             NCombatRoom.Instance?.PlaySplashVfx(Owner, new Color("f2e35c"));
             await Cmd.Wait(0.2f);
             await CreatureCmd.Damage(choiceContext, Owner, damage, ValueProp.Unpowered, Applier);
-        }
-    }
 
-    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
-        IEnumerable<Creature> participants)
-    {
-        if (participants.Contains(Owner) && !Owner.IsDead &&
-            (Applier == null || !Applier.HasPower<ShortCircuitPower>()))
-            await PowerCmd.Decrement(this);
+            if (Owner.IsAlive && (Applier == null || !Applier.HasPower<ShortCircuitPower>()))
+                await PowerCmd.Decrement(this);
+        }
     }
 
     private class Data
