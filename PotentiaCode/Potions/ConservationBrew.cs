@@ -8,11 +8,14 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Potions;
 
 namespace Potentia.PotentiaCode.Potions;
 
 public sealed class ConservationBrew : PotentiaPotion
 {
+    protected override PotionModel BaseTexturePotion => ModelDb.Potion<Duplicator>();
+    
     public override PotionRarity Rarity => PotionRarity.Uncommon;
 
     public override PotionUsage Usage => PotionUsage.CombatOnly;

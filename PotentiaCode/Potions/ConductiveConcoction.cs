@@ -6,12 +6,17 @@ using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Potions;
 using Potentia.PotentiaCode.Powers;
 
 namespace Potentia.PotentiaCode.Potions;
 
 public sealed class ConductiveConcoction : PotentiaPotion
 {
+    protected override PotionModel BaseTexturePotion => ModelDb.Potion<PoisonPotion>();
+    protected override float H => 0.5f;
+
     public override PotionRarity Rarity => PotionRarity.Common;
 
     public override PotionUsage Usage => PotionUsage.CombatOnly;

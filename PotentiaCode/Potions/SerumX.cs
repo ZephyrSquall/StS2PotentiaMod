@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Potions;
 using Potentia.PotentiaCode.Cards;
 using Potentia.PotentiaCode.Patches;
 using Potentia.PotentiaCode.Utilities;
@@ -13,6 +14,8 @@ namespace Potentia.PotentiaCode.Potions;
 
 public sealed class SerumX : PotentiaPotion
 {
+    protected override PotionModel BaseTexturePotion => ModelDb.Potion<BottledPotential>();
+    
     public override PotionRarity Rarity => PotionRarity.Rare;
 
     public override PotionUsage Usage => PotionUsage.CombatOnly;
