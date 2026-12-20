@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 using Potentia.PotentiaCode.Cards;
 using Potentia.PotentiaCode.Hooks;
@@ -15,6 +16,8 @@ namespace Potentia.PotentiaCode.Relics;
 
 public class ImbuedCore : PotentiaRelic, IModifyRecharge
 {
+    protected override string IconBaseName => ModelDb.Relic<InfusedCore>().Id.Entry.ToLowerInvariant();
+    
     public override RelicRarity Rarity => RelicRarity.Starter;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Recharge", 3)];

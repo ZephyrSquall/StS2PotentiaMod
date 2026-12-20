@@ -6,11 +6,14 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace Potentia.PotentiaCode.Relics;
 
 public class Piston : PotentiaRelic
 {
+    protected override string IconBaseName => ModelDb.Relic<RoyalStamp>().Id.Entry.ToLowerInvariant();
+    
     public override RelicRarity Rarity => RelicRarity.Common;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Retain)];

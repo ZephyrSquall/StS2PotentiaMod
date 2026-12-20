@@ -3,12 +3,15 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Random;
 
 namespace Potentia.PotentiaCode.Relics;
 
 public class MummifiedEye : PotentiaRelic
 {
+    protected override string IconBaseName => ModelDb.Relic<FakeSneckoEye>().Id.Entry.ToLowerInvariant();
+    
     public override RelicRarity Rarity => RelicRarity.Rare;
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)

@@ -7,12 +7,15 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using Potentia.PotentiaCode.Cards;
 
 namespace Potentia.PotentiaCode.Relics;
 
 public class LaserPistol : PotentiaRelic
 {
+    protected override string IconBaseName => ModelDb.Relic<MiniatureCannon>().Id.Entry.ToLowerInvariant();
+    
     public override RelicRarity Rarity => RelicRarity.Uncommon;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];

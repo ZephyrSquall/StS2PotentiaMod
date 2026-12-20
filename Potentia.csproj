@@ -71,7 +71,6 @@
     <ItemGroup>
         <Folder Include="Potentia\ArtRoller\"/>
         <Folder Include="Potentia\images\powers\big\"/>
-        <Folder Include="Potentia\images\relics\big\"/>
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">
