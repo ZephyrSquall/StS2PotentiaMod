@@ -26,14 +26,16 @@ public class PotentiaCardPool : CustomCardPoolModel
     }*/
 
     //Color of small card icons
-    public override Color DeckEntryCardColor => new("ffffff");
+    public override Color DeckEntryCardColor => new("ffff00");
+    
+    public override Color EnergyOutlineColor => new Color("015a1e");
 
     public override bool IsColorless => false;
     
     
     // The following handles recoloring the energy icon.
-    private const float EnergyIconH = 0.7f;
-    private const float EnergyIconS = 1.0f;
+    private const float EnergyIconH = 0.83f;
+    private const float EnergyIconS = 1.3f;
     private const float EnergyIconV = 1.0f;
     private const bool EnergyIconFlipH = false;
 

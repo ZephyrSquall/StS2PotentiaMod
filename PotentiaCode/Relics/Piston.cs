@@ -13,6 +13,10 @@ namespace Potentia.PotentiaCode.Relics;
 public class Piston : PotentiaRelic
 {
     protected override string IconBaseName => ModelDb.Relic<RoyalStamp>().Id.Entry.ToLowerInvariant();
+    protected override float H => 1.0f;
+    protected override float S => 0.1f;
+    protected override float V => 1.0f;
+    protected override bool FlipH => true;
     
     public override RelicRarity Rarity => RelicRarity.Common;
 

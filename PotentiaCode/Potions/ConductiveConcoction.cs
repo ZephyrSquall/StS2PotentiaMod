@@ -15,7 +15,9 @@ namespace Potentia.PotentiaCode.Potions;
 public sealed class ConductiveConcoction : PotentiaPotion
 {
     protected override PotionModel BaseTexturePotion => ModelDb.Potion<PoisonPotion>();
-    protected override float H => 0.5f;
+    protected override float H => 0.85f;
+    protected override float S => 1.0f;
+    protected override float V => 1.1f;
 
     public override PotionRarity Rarity => PotionRarity.Common;
 

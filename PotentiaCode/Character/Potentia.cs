@@ -4,6 +4,7 @@ using Potentia.PotentiaCode.Extensions;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using Potentia.PotentiaCode.Cards;
 using Potentia.PotentiaCode.Relics;
 
@@ -41,7 +42,25 @@ public class Potentia : PlaceholderCharacterModel
     [
         ModelDb.Relic<ChargedCore>()
     ];
+    
+    public override Color EnergyLabelOutlineColor => new Color("004f04");
 
+    public override Color DialogueColor => new Color("590700");
+
+    public override VfxColor SpeechBubbleColor => VfxColor.Gold;
+
+    public override Color MapDrawingColor => new Color("ffff00");
+
+    public override Color RemoteTargetingLineColor => new Color("ffff00");
+
+    public override Color RemoteTargetingLineOutline => new Color("ffff00");
+
+    public override float DreadBgBrightness => 0.45f;
+
+    public override float DreadBgContrast => 1.5f;
+
+    public override Color DreadNameColor => new Color("ffff00c0");
+    
     public override CardPoolModel CardPool => ModelDb.CardPool<PotentiaCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<PotentiaRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<PotentiaPotionPool>();

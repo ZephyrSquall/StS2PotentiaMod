@@ -15,6 +15,10 @@ namespace Potentia.PotentiaCode.Relics;
 public class LaserPistol : PotentiaRelic
 {
     protected override string IconBaseName => ModelDb.Relic<MiniatureCannon>().Id.Entry.ToLowerInvariant();
+    protected override float H => 0.1f;
+    protected override float S => 0.6f;
+    protected override float V => 2.5f;
+    protected override bool FlipH => true;
     
     public override RelicRarity Rarity => RelicRarity.Uncommon;
 

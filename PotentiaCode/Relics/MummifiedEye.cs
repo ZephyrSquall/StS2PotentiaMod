@@ -11,6 +11,9 @@ namespace Potentia.PotentiaCode.Relics;
 public class MummifiedEye : PotentiaRelic
 {
     protected override string IconBaseName => ModelDb.Relic<FakeSneckoEye>().Id.Entry.ToLowerInvariant();
+    protected override float H => 0.65f;
+    protected override float S => 2.0f;
+    protected override float V => 1.0f;
     
     public override RelicRarity Rarity => RelicRarity.Rare;
 

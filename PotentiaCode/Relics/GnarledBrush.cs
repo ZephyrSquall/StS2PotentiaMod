@@ -15,6 +15,10 @@ namespace Potentia.PotentiaCode.Relics;
 public class GnarledBrush : PotentiaRelic
 {
     protected override string IconBaseName => ModelDb.Relic<GnarledHammer>().Id.Entry.ToLowerInvariant();
+    protected override float H => 0.85f;
+    protected override float S => 3.0f;
+    protected override float V => 0.7f;
+    protected override bool FlipH => true;
     
     public override RelicRarity Rarity => RelicRarity.Shop;
 

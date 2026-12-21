@@ -15,6 +15,9 @@ namespace Potentia.PotentiaCode.Potions;
 public sealed class SerumX : PotentiaPotion
 {
     protected override PotionModel BaseTexturePotion => ModelDb.Potion<BottledPotential>();
+    protected override float H => 0.2f;
+    protected override float S => 0.1f;
+    protected override float V => 0.4f;
     
     public override PotionRarity Rarity => PotionRarity.Rare;
 
