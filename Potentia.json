@@ -9,7 +9,7 @@
   "has_dll": true,
   "dependencies": [
     {"id": "ArtRoller", "min_version": "1.0.3"},
-    {"id": "BaseLib", "min_version": "3.4.8"}
+    {"id": "BaseLib", "min_version": "3.4.10"}
   ],
   "affects_gameplay": true
 }

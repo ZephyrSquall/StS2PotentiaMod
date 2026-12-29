@@ -12,7 +12,7 @@ namespace Potentia.PotentiaCode.Relics;
 
 public class InkBottle : PotentiaRelic
 {
-    protected override string IconBaseName => ModelDb.Relic<ChemicalX>().Id.Entry.ToLowerInvariant();
+    protected override RelicModel BaseTextureRelic => ModelDb.Relic<ChemicalX>();
     protected override float H => 0.9f;
     protected override float S => 7.0f;
     protected override float V => 0.9f;

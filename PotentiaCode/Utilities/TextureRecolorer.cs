@@ -10,37 +10,29 @@ internal static class TextureRecolorer
 {
     private const float AlphaThreshold = 0.7f;
 
-    internal enum TextureType
-    {
-        Icon,
-        Outline,
-        BigIcon
-    }
-
-    private static readonly Dictionary<(Type ModelType, TextureType textureType), Texture2D> TextureCache = new();
-
     private static readonly Shader HsvWithAlphaMaskShader =
         GD.Load<Shader>("hsv_with_alpha_mask.gdshader".ShaderPath());
 
-    internal static Texture2D GetRecolor(Type modelType, TextureType textureType, Texture2D sourceTexture,
-        float hueShift, float satMult, float valMult, bool flipH)
+    // Ultimately, textures are loaded from a path to a Godot Resource. Since we're recoloring base-game assets, we
+    // don't bundle our own assets in the mod, so these paths initially point to nothing. This function handles applying
+    // the recolor and saving it to the path the first time this mod tries to load a recolor, and simply skips straight
+    // to loading the already-saved recolor on every subsequent load. Note that applying the recolor only the first time
+    // is important to prevent a memory leak, as the process of applying the recolor adds new nodes to the scene tree.
+    internal static string GetRecolorPath(string path, Texture2D sourceTexture, float hueShift, float satMult,
+        float valMult, bool flipH)
     {
-        return GetRecolor(modelType, textureType, sourceTexture, hueShift, satMult, valMult, flipH, out _);
-    }
-
-    internal static Texture2D GetRecolor(Type modelType, TextureType textureType, Texture2D sourceTexture,
-        float hueShift, float satMult, float valMult, bool flipH, out bool wasCached)
-    {
-        // If we've already applied this recolor before, it will be in the cache, so just get it from there.
-        (Type ModelType, TextureType textureType) key = (modelType, textureType);
-        if (TextureCache.TryGetValue(key, out Texture2D? cachedTexture))
+        if (!ResourceLoader.Exists(path))
         {
-            wasCached = true;
-            return cachedTexture;
+            Texture2D texture = GetRecolor(sourceTexture, hueShift, satMult, valMult, flipH);
+            texture.TakeOverPath(path);
         }
 
-        wasCached = false;
+        return path;
+    }
 
+    private static Texture2D GetRecolor(Texture2D sourceTexture, float hueShift, float satMult, float valMult,
+        bool flipH)
+    {
         Vector2I size = (Vector2I)sourceTexture.GetSize();
 
         ShaderMaterial material = new ShaderMaterial { Shader = HsvWithAlphaMaskShader };
@@ -64,12 +56,7 @@ internal static class TextureRecolorer
         subViewport.AddChild(textureRect);
         ((SceneTree)Engine.GetMainLoop()).Root.AddChild(subViewport);
 
-        // Cache the ViewportTexture according to the model type, so these SubViewports are only instantiated once as
-        // each canonical model is initialized in ModelDB. Mutable copies then get the cached Viewport, and thus don't
-        // create their own SubViewports. This prevents a memory leak where the game keeps creating more SubViewport
-        // nodes without clearing any.
         ViewportTexture viewportTexture = subViewport.GetTexture();
-        TextureCache[key] = viewportTexture;
         return viewportTexture;
     }
 }

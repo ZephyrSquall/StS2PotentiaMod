@@ -15,7 +15,7 @@ namespace Potentia.PotentiaCode.Relics;
 
 public class AutumnsTouch : PotentiaRelic
 {
-    protected override string IconBaseName => ModelDb.Relic<NewLeaf>().Id.Entry.ToLowerInvariant();
+    protected override RelicModel BaseTextureRelic => ModelDb.Relic<NewLeaf>();
     protected override float H => 0.75f;
     protected override float S => 2.5f;
     protected override float V => 1.1f;

@@ -48,38 +48,33 @@ public static class StringExtensions
 
     public static string RelicImagePath(this string path)
     {
-        path = Path.Join(MainFile.ResPath, "images", "relics", path);
-        if (ResourceLoader.Exists(path)) return path;
-
-        MainFile.Logger.Info("Could not find relic image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "relics", "relic.png");
+        // We intentionally return this path despite not finding the relic image, as we're recoloring an existing relic
+        // image instead and using this path to determine where to cache the recolored relic.
+        return path = Path.Join(MainFile.ResPath, "images", "relics", path);
     }
 
     public static string BigRelicImagePath(this string path)
     {
-        path = Path.Join(MainFile.ResPath, "images", "relics", "big", path);
-        if (ResourceLoader.Exists(path)) return path;
-
-        MainFile.Logger.Info("Could not find big relic image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "relics", "big", "relic.png");
+        // Intentionally returning missing big relic image path.
+        return path = Path.Join(MainFile.ResPath, "images", "relics", "big", path);
     }
 
     public static string PotionImagePath(this string path)
     {
-        path = Path.Join(MainFile.ResPath, "images", "potions", path);
-        if (ResourceLoader.Exists(path)) return path;
-
-        MainFile.Logger.Info("Could not find potion image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "potions", "potion.png");
+        // Intentionally returning missing potion image path.
+        return Path.Join(MainFile.ResPath, "images", "potions", path);
     }
 
     public static string PotionOutlineImagePath(this string path)
     {
-        path = Path.Join(MainFile.ResPath, "images", "potions", path);
-        if (ResourceLoader.Exists(path)) return path;
-
-        MainFile.Logger.Info("Could not find potion image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "potions", "outline", "potion.png");
+        // Intentionally returning missing potion outline image path.
+        return Path.Join(MainFile.ResPath, "images", "potions", "outline", path);
+    }
+    
+    public static string LargePotionImagePath(this string path)
+    {
+        // Intentionally returning missing large potion image path.
+        return Path.Join(MainFile.ResPath, "images", "potions", "large", path);
     }
 
     public static string CharacterUiPath(this string path)

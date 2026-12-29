@@ -36,6 +36,6 @@ public sealed class ConservationBrew : PotentiaPotion
         Player player = target.Player;
         foreach (CardModel card in (await CardSelectCmd.FromHand(choiceContext, player,
                      new CardSelectorPrefs(SelectionScreenPrompt, 0, DynamicVars.Cards.IntValue), null, this)).ToList())
-            await CardCmd.TransformToRandom(card, target.Player.RunState.Rng.CombatCardGeneration);
+            await CardCmd.TransformToRandom(card, player.RunState.Rng.CombatCardGeneration);
     }
 }

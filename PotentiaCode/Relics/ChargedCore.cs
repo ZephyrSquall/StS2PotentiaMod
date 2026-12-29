@@ -16,7 +16,7 @@ namespace Potentia.PotentiaCode.Relics;
 
 public class ChargedCore : PotentiaRelic, IModifyRecharge
 {
-    protected override string IconBaseName => ModelDb.Relic<CrackedCore>().Id.Entry.ToLowerInvariant();
+    protected override RelicModel BaseTextureRelic => ModelDb.Relic<CrackedCore>();
     protected override float H => 0.65f;
     protected override float S => 0.6f;
     protected override float V => 1.2f;

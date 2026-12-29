@@ -14,7 +14,7 @@ namespace Potentia.PotentiaCode.Relics;
 
 public class UnstableCable : PotentiaRelic
 {
-    protected override string IconBaseName => ModelDb.Relic<GoldPlatedCables>().Id.Entry.ToLowerInvariant();
+    protected override RelicModel BaseTextureRelic => ModelDb.Relic<GoldPlatedCables>();
     protected override float H => 0.55f;
     protected override float S => 1.5f;
     protected override float V => 2.0f;
